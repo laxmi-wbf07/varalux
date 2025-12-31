@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VARA LUX | FORGED IN POWER</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --gold: #D4AF37;
+      --gold-glow: rgba(212, 175, 55, 0.3);
+      --blk: #000000;
+      --near-blk: #080808;
+      --w: #ffffff;
+      --gray: #121212;
+      --text-dim: #777;
+      --transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+    body { background-color: var(--blk); color: var(--w); line-height: 1.4; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+    
+    /* Smooth Scroll Reveal */
+    .reveal { opacity: 0; transform: translateY(50px) scale(0.98); transition: var(--transition); }
+    .reveal.active { opacity: 1; transform: translateY(0) scale(1); }
+
+    /* Navigation */
+    header {
+      position: fixed; top: 0; width: 100%; z-index: 1000;
+      background: rgba(0,0,0,0.95); backdrop-filter: blur(15px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .nav-inner {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0 5%; height: 90px;
+    }
+    .logo { font-weight: 900; font-size: 1.8rem; letter-spacing: 8px; text-transform: uppercase; font-style: italic; }
+    .logo span { color: var(--gold); text-shadow: 0 0 15px var(--gold-glow); }
+
+    /* Hero Section */
+    .hero {
+      height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 0 5%;
+      background: linear-gradient(90deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.4) 50%, rgba(0,0,0,0.8) 100%), 
+                  url('https://images.unsplash.com/photo-1593079831268-3381b0db4a77?q=80&w=2069&auto=format&fit=crop') center/cover no-repeat;
+    }
+    .hero h1 { 
+      font-size: clamp(3.5rem, 15vw, 9rem); 
+      font-weight: 900; 
+      margin-bottom: 0.5rem; 
+      line-height: 0.85; 
+      text-transform: uppercase; 
+      letter-spacing: -4px;
+      font-style: italic;
+    }
+    .hero p { color: var(--w); font-size: 1.3rem; max-width: 550px; margin-bottom: 3rem; font-weight: 400; letter-spacing: 1px; text-transform: uppercase; opacity: 0.8; }
+
+    /* Energetic Buttons */
+    .btn {
+      display: inline-block; background: var(--gold); color: var(--blk);
+      padding: 1.5rem 3.5rem; font-weight: 900; text-decoration: none;
+      text-transform: uppercase; letter-spacing: 3px; font-size: 0.9rem;
+      transition: var(--transition); text-align: center; border: 2px solid var(--gold);
+      box-shadow: 0 0 0px var(--gold-glow);
+    }
+    .btn:hover { background: var(--w); border-color: var(--w); transform: skewX(-5deg) translateY(-5px); box-shadow: 0 10px 30px var(--gold-glow); }
+
+    section { padding: 120px 5%; }
+    .title-block { margin-bottom: 80px; text-align: center; }
+    .title-block h2 { font-size: clamp(2rem, 8vw, 4rem); text-transform: uppercase; font-weight: 900; letter-spacing: 5px; font-style: italic; }
+    .title-block .line { width: 100px; height: 6px; background: var(--gold); margin: 20px auto 0; box-shadow: 0 0 20px var(--gold-glow); }
+
+    /* Features Grid */
+    .grid { display: grid; gap: 40px; grid-template-columns: 1fr; }
+    .item { 
+      background: var(--near-blk); position: relative; overflow: hidden;
+      border-radius: 2px;
+    }
+    .item img { width: 100%; height: 500px; object-fit: cover; transition: var(--transition); filter: brightness(0.6) grayscale(0.5); }
+    .item:hover img { filter: brightness(1) grayscale(0); transform: scale(1.08); }
+    .item-content { position: absolute; bottom: 0; left: 0; padding: 50px; width: 100%; z-index: 2; }
+    .item h3 { color: var(--gold); margin-bottom: 10px; font-size: 2.2rem; font-weight: 900; text-transform: uppercase; font-style: italic; }
+    .item p { color: var(--w); font-size: 1rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+
+    /* Pricing Section */
+    .pricing { background: var(--near-blk); display: grid; gap: 40px; }
+    .price-box { 
+      background: var(--blk); padding: 80px 40px; text-align: center;
+      border: 1px solid #1a1a1a; transition: var(--transition);
+    }
+    .price-box:hover { border-color: var(--gold); box-shadow: 0 0 50px rgba(212, 175, 55, 0.1); }
+    .price-box.featured { border: 3px solid var(--gold); position: relative; transform: scale(1.05); z-index: 5; }
+    .price-box.featured::before { content: "MOST AGGRESSIVE"; position: absolute; top: -15px; left: 50%; transform: translateX(-50%); background: var(--gold); color: var(--blk); padding: 5px 25px; font-weight: 900; font-size: 0.8rem; letter-spacing: 2px; }
+    
+    .price-box h4 { letter-spacing: 5px; color: var(--text-dim); margin-bottom: 25px; font-weight: 900; font-size: 1.2rem; }
+    .price-box .amt { font-size: 4.5rem; font-weight: 900; margin-bottom: 5px; color: var(--w); letter-spacing: -3px; }
+    .price-box .amt span { font-size: 1.2rem; color: var(--gold); margin-right: 5px; vertical-align: middle; }
+    .price-box .freq { font-size: 0.9rem; color: var(--text-dim); margin-bottom: 40px; text-transform: uppercase; letter-spacing: 3px; }
+    
+    .price-box ul { list-style: none; margin-bottom: 50px; text-align: left; border-top: 1px solid #222; padding-top: 40px; }
+    .price-box li { padding: 12px 0; color: var(--w); font-size: 1rem; font-weight: 700; display: flex; align-items: center; text-transform: uppercase; }
+    .price-box li::before { content: "▶"; margin-right: 15px; color: var(--gold); font-size: 0.8rem; }
+
+    /* Responsive Table */
+    .table-scroll { overflow-x: auto; margin-top: 50px; border: 1px solid #1a1a1a; }
+    table { width: 100%; border-collapse: collapse; min-width: 800px; background: var(--near-blk); }
+    th { text-align: left; padding: 30px; background: var(--blk); color: var(--gold); text-transform: uppercase; font-size: 1rem; font-weight: 900; letter-spacing: 3px; }
+    td { padding: 30px; border-bottom: 1px solid #1a1a1a; font-size: 1rem; font-weight: 700; color: var(--w); text-transform: uppercase; }
+    tr:hover td { background: var(--gold); color: var(--blk); }
+
+    /* WhatsApp Tactical Float */
+    .wa {
+      position: fixed; bottom: 40px; right: 40px; background: #25D366;
+      width: 75px; height: 75px; border-radius: 50%; display: flex;
+      align-items: center; justify-content: center; z-index: 1001;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.8); transition: var(--transition);
+      border: 3px solid rgba(255,255,255,0.2);
+    }
+    .wa:hover { transform: scale(1.15) rotate(10deg); box-shadow: 0 0 30px #25D366; }
+
+    @media (min-width: 992px) {
+      .grid { grid-template-columns: repeat(3, 1fr); }
+      .pricing { grid-template-columns: repeat(3, 1fr); }
+      .hero { padding: 0 10%; }
+      section { padding: 160px 10%; }
+    }
+
+    footer { padding: 120px 10%; text-align: center; background: var(--blk); border-top: 1px solid #111; }
+    .footer-logo { font-size: 2.5rem; font-weight: 900; letter-spacing: 15px; margin-bottom: 40px; font-style: italic; }
+    .contact-info { color: var(--text-dim); font-size: 1.1rem; margin-bottom: 60px; text-transform: uppercase; letter-spacing: 2px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-inner">
+      <div class="logo">VARA<span>LUX</span></div>
+      <a href="https://wa.me/97577202806" class="btn" style="padding: 1rem 2.5rem; font-size: 0.8rem; border: none;">Join The Elite</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="reveal">
+      <h1>DOMINATE <br><span style="color:var(--gold)">YOUR LIMITS.</span></h1>
+      <p>THIMPHU'S PREMIER ARSENAL. WE DON'T TRAIN; WE PREPARE FOR WAR. JOIN THE 1%.</p>
+      <a href="#pricing" class="btn">Secure Your Status</a>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="title-block reveal">
+      <h2>THE ARSENAL</h2>
+      <div class="line"></div>
+    </div>
+    <div class="grid">
+      <div class="item reveal">
+        <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=2070&auto=format&fit=crop" alt="Equipment">
+        <div class="item-content">
+          <h3>RAW IRON</h3>
+          <p>CALIBRATED PLATES. HEAVY STEEL. NO EXCUSES.</p>
+        </div>
+      </div>
+      <div class="item reveal">
+        <img src="https://images.unsplash.com/photo-1574673139082-c381ef52e6bc?q=80&w=1920&auto=format&fit=crop" alt="Classes">
+        <div class="item-content">
+          <h3>WAR ROOM</h3>
+          <p>HIGH-INTENSITY TACTICAL SESSIONS. MAXIMUM OUTPUT.</p>
+        </div>
+      </div>
+      <div class="item reveal">
+        <img src="https://images.unsplash.com/photo-1517130038641-a774d04afb3c?q=80&w=2070&auto=format&fit=crop" alt="Sauna">
+        <div class="item-content">
+          <h3>BIO-RESET</h3>
+          <p>INFRARED RECOVERY. CRYOTHERAPY. RELOAD FAST.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" class="pricing">
+    <div class="price-box reveal">
+      <h4>TITAN</h4>
+      <div class="amt"><span>Nu.</span>4,000</div>
+      <div class="freq">PER MONTH</div>
+      <ul>
+        <li>24/7 ELITE ACCESS</li>
+        <li>BIOMETRIC TRACKING</li>
+        <li>PREMIUM AMENITIES</li>
+      </ul>
+      <a href="https://wa.me/97577202806" class="btn">ENLIST</a>
+    </div>
+    <div class="price-box featured reveal">
+      <h4 style="color: var(--gold);">APEX</h4>
+      <div class="amt"><span>Nu.</span>6,500</div>
+      <div class="freq">PER MONTH</div>
+      <ul>
+        <li>ALL TITAN PRIVILEGES</li>
+        <li>UNLIMITED COMBAT LABS</li>
+        <li>UNLIMITED BIO-RESET</li>
+        <li>PRIORITY ACCESS</li>
+      </ul>
+      <a href="https://wa.me/97577202806" class="btn">ENLIST</a>
+    </div>
+    <div class="price-box reveal">
+      <h4>ORACLE</h4>
+      <div class="amt"><span>Nu.</span>12,000</div>
+      <div class="freq">PER MONTH</div>
+      <ul>
+        <li>PERSONAL CONCIERGE</li>
+        <li>4x MASTER PT SESSIONS</li>
+        <li>NUTRITIONAL STRATEGY</li>
+        <li>PRIVATE SUITE ACCESS</li>
+      </ul>
+      <a href="https://wa.me/97577202806" class="btn">ENLIST</a>
+    </div>
+  </section>
+
+  <section id="schedule">
+    <div class="title-block reveal">
+      <h2>BATTLE OPS</h2>
+      <div class="line"></div>
+    </div>
+    <div class="table-scroll reveal">
+      <table>
+        <thead>
+          <tr>
+            <th>OPS TIME</th>
+            <th>MONDAY</th>
+            <th>WEDNESDAY</th>
+            <th>FRIDAY</th>
+            <th>SATURDAY</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>06:00 AM</td>
+            <td>HEAVY METAL</td>
+            <td>TACTICAL CARDIO</td>
+            <td>HEAVY METAL</td>
+            <td>ENDURANCE</td>
+          </tr>
+          <tr>
+            <td>06:00 PM</td>
+            <td>APEX HIIT</td>
+            <td>COMBAT BOX</td>
+            <td>VARA YOGA</td>
+            <td>RELOAD</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-logo">VARA<span>LUX</span></div>
+    <div class="contact-info">
+      UPPER ELITE AVE, THIMPHU, BHUTAN<br>
+      T: +975 77202806 | E: POWER@VARALUX.BT
+    </div>
+    <p style="font-size: 0.8rem; letter-spacing: 5px; opacity: 0.4; font-weight: 900;">SURVIVAL IS OPTIONAL. PERFORMANCE IS MANDATORY.</p>
+  </footer>
+
+  <a href="https://wa.me/97577202806" class="wa">
+    <svg width="36" height="36" viewBox="0 0 24 24" fill="white"><path d="M12.031 6.172c-2.135 0-3.991 1.026-5.123 2.606-.142.199-.05.474.195.545l.891.257c.153.044.316-.013.401-.144.757-1.154 2.046-1.914 3.518-1.914 2.404 0 4.354 1.95 4.354 4.354 0 1.341-.607 2.541-1.564 3.344-.144.121-.186.326-.096.495l.487.915c.108.204.382.257.561.111 1.451-1.189 2.37-2.983 2.37-4.996.002-3.555-2.882-6.437-6.394-6.377zM12 2C6.48 2 2 6.48 2 12c0 1.83.5 3.53 1.36 5L2 22l5.13-1.31c1.43.79 3.07 1.31 4.87 1.31 5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18c-1.65 0-3.19-.44-4.52-1.21l-.32-.19-3.03.77.79-2.93-.21-.34C3.94 14.77 3.5 13.43 3.5 12c0-4.69 3.81-8.5 8.5-8.5s8.5 3.81 8.5 8.5-3.81 8.5-8.5 8.5z"/></svg>
+  </a>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
